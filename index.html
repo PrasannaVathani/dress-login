@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Welcome Back</h2>
+    <form>
+      <input type="email" placeholder="Email" required>
+      <input type="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+
+    <div class="google-btn" onclick="googleLogin()">
+  <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google Logo">
+  <span>Sign in with Google</span>
+</div>
+ <p>Don’t have an account? <a href="signup.html">Sign Up</a></p>
+</div>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+  function googleLogin() {
+    google.accounts.id.initialize({
+      client_id: "YOUR_GOOGLE_CLIENT_ID",
+      callback: handleCredentialResponse
+    });
+    google.accounts.id.prompt(); // opens Google login popup
+  }
+
+  function handleCredentialResponse(response) {
+    console.log("Encoded JWT ID token: " + response.credential);
+    const data = parseJwt(response.credential);
+    alert(`Welcome ${data.name}!`);
+  }
+
+  function parseJwt (token) {
+    let base64Url = token.split('.')[1];
+    let base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+    let jsonPayload = decodeURIComponent(window.atob(base64).split('').map(function(c) {
+      return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+    }).join(''));
+    return JSON.parse(jsonPayload);
+  }
+</script>
+</body>
+</html>
