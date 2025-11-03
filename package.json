@@ -1,0 +1,26 @@
+{
+  "name": "dress--login",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AlbinDavid/tinycart.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/AlbinDavid/tinycart/issues"
+  },
+  "homepage": "https://github.com/AlbinDavid/tinycart#readme",
+  "dependencies": {
+    "express": "^5.1.0",
+    "google-auth-library": "^10.5.0"
+  }
+}
